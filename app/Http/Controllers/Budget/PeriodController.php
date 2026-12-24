@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Budget;
 
+use App\Actions\Budget\BuildPeriodSummary;
 use App\Actions\Budget\StartNewPeriod;
+use App\Enums\TransactionType;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Budget\StorePeriodRequest;
 use App\Models\AllocationTemplate;
@@ -18,6 +20,65 @@ use Inertia\Response;
 
 class PeriodController extends Controller
 {
+    public function index(Request $request): Response
+    {
+        $periods = $request->user()
+            ->periods()
+            ->withSum(
+                ['transactions as total_expense' => static fn ($query) => $query->where('type', TransactionType::Expense)],
+                'amount',
+            )
+            ->orderByDesc('start_date')
+            ->orderByDesc('id')
+            ->get()
+            ->map(static fn (Period $period): array => [
+                'id' => $period->id,
+                'start_date' => $period->start_date->toDateString(),
+                'end_date' => $period->end_date?->toDateString(),
+                'salary' => $period->salary,
+                'opening_balance' => $period->opening_balance,
+                'is_active' => $period->isActive(),
+                'total_expense' => (int) ($period->getAttribute('total_expense') ?? 0),
+            ])
+            ->values()
+            ->all();
+
+        return Inertia::render('periods/Index', [
+            'periods' => $periods,
+        ]);
+    }
+
+    public function show(Request $request, Period $period, BuildPeriodSummary $summaryBuilder): Response
+    {
+        Gate::authorize('view', $period);
+
+        $built = $summaryBuilder->handle($request->user(), $period);
+
+        $topExpenses = array_map(
+            static fn (array $transaction): array => [
+                ...$transaction,
+                'type' => $transaction['type']->value,
+            ],
+            $built['summary']['top_expenses'],
+        );
+
+        return Inertia::render('periods/Show', [
+            'period' => [
+                'id' => $period->id,
+                'start_date' => $period->start_date->toDateString(),
+                'end_date' => $period->end_date?->toDateString(),
+                'salary' => $period->salary,
+                'opening_balance' => $period->opening_balance,
+                'is_active' => $period->isActive(),
+            ],
+            'summary' => [
+                ...$built['summary'],
+                'top_expenses' => $topExpenses,
+            ],
+            'expectedBalance' => $built['expected_balance'],
+        ]);
+    }
+
     public function create(Request $request): Response
     {
         $user = $request->user();
