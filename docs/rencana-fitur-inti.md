@@ -160,9 +160,9 @@ Setiap langkah dirancang kecil, utuh, punya test sendiri, dan cocok menjadi satu
 - [x] **2. User `timezone` & hardening Inertia props**: buat migration tambah kolom `timezone` di `users`, update `ProfileUpdateRequest` & `HandleInertiaRequests` (kirim field user minimal saja). *Verifikasi: `ProfileUpdateTest` lolos.*
 
 ### Fase 1 — Pure Domain Logic (`app/Support/Budget` + `app/Enums`)
-- [ ] **3. Enums & katalog default**: buat `AllocationType`, `TransactionType`, `PaymentMethod`, dan `DefaultTemplateCatalog`. *Verifikasi: unit test memastikan 8 pos default & tepat 1 `remainder`.*
-- [ ] **4. `SalarySplitCalculator`**: hitung `fixed`, `percent` (basis poin, floor via `intdiv`), `remainder`, serta validasi kasus gaji kurang. *Verifikasi: unit test kasus normal, pembulatan bawah, gaji pas (`remainder = 0`), gaji kurang (cek nominal kekurangan), tanpa `remainder`, dan `> 1 remainder`.*
-- [ ] **5. `BalanceReconciler` & `BudgetSummaryCalculator`**: rumus sisa pos, flag overbudget, `expected_balance`, selisih saldo, top 5 pengeluaran, total "Tidak diketahui", dan delta vs periode sebelumnya. *Verifikasi: unit test semua rumus & edge case.*
+- [x] **3. Enums & katalog default**: buat `AllocationType`, `TransactionType`, `PaymentMethod`, dan `DefaultTemplateCatalog`. *Verifikasi: unit test memastikan 8 pos default & tepat 1 `remainder`.*
+- [x] **4. `SalarySplitCalculator`**: hitung `fixed`, `percent` (basis poin, floor via `intdiv`), `remainder`, serta validasi kasus gaji kurang. *Verifikasi: unit test kasus normal, pembulatan bawah, gaji pas (`remainder = 0`), gaji kurang (cek nominal kekurangan), tanpa `remainder`, dan `> 1 remainder`.*
+- [x] **5. `BalanceReconciler` & `BudgetSummaryCalculator`**: rumus sisa pos, flag overbudget, `expected_balance`, selisih saldo, top 5 pengeluaran, total "Tidak diketahui", dan delta vs periode sebelumnya. *Verifikasi: unit test semua rumus & edge case.*
 
 ### Fase 2 — Skema Database, Models, Factories, & Policies
 - [ ] **6. `AllocationTemplate` & `Category`**: migration, model, factory, dan policy. *Verifikasi: feature test constraint DB, deactivate (bukan hapus), & isolasi user A vs B.*
