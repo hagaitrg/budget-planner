@@ -167,7 +167,7 @@ Setiap langkah dirancang kecil, utuh, punya test sendiri, dan cocok menjadi satu
 ### Fase 2 — Skema Database, Models, Factories, & Policies
 - [x] **6. `AllocationTemplate` & `Category`**: migration, model, factory, dan policy. *Verifikasi: feature test constraint DB, deactivate (bukan hapus), & isolasi user A vs B.*
 - [x] **7. `Period` & `Allocation`**: migration, model, factory, dan policy. *Verifikasi: feature test partial unique 1 periode aktif, unique `(period_id, template_id)`, & composite FK lintas user ditolak.*
-- [ ] **8. `Transaction` & `BalanceCheck`**: migration, model, factory, dan policy. *Verifikasi: feature test constraint `amount`, partial unique `is_bill_payment`, & isolasi user A vs B.*
+- [x] **8. `Transaction` & `BalanceCheck`**: migration, model, factory, dan policy. *Verifikasi: feature test constraint `amount`, partial unique `is_bill_payment`, & isolasi user A vs B.*
 
 ### Fase 3 — Backend Fitur Inti (Actions, Requests, Controllers, Routes)
 - [ ] **9. Kelola Template & Kategori**: seed 8 pos default, CRUD, deactivate, serta penjagaan invarian tepat 1 `remainder` aktif. *Verifikasi: feature test & policy test.*

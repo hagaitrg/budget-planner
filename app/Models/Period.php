@@ -26,6 +26,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property CarbonImmutable|null $updated_at
  * @property-read User $user
  * @property-read Collection<int, Allocation> $allocations
+ * @property-read Collection<int, Transaction> $transactions
+ * @property-read Collection<int, BalanceCheck> $balanceChecks
  */
 #[Fillable(['start_date', 'end_date', 'salary', 'opening_balance'])]
 class Period extends Model
@@ -67,6 +69,22 @@ class Period extends Model
     public function allocations(): HasMany
     {
         return $this->hasMany(Allocation::class);
+    }
+
+    /**
+     * @return HasMany<Transaction, $this>
+     */
+    public function transactions(): HasMany
+    {
+        return $this->hasMany(Transaction::class);
+    }
+
+    /**
+     * @return HasMany<BalanceCheck, $this>
+     */
+    public function balanceChecks(): HasMany
+    {
+        return $this->hasMany(BalanceCheck::class);
     }
 
     /**

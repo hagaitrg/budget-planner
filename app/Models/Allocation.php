@@ -8,9 +8,11 @@ use App\Enums\AllocationType;
 use Carbon\CarbonImmutable;
 use Database\Factories\AllocationFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
  * @property int $id
@@ -28,6 +30,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property-read User $user
  * @property-read Period|null $period
  * @property-read AllocationTemplate $template
+ * @property-read Collection<int, Transaction> $transactions
  */
 #[Fillable(['period_id', 'template_id', 'name', 'type', 'value', 'planned_amount', 'is_bill', 'sort_order'])]
 class Allocation extends Model
@@ -75,5 +78,13 @@ class Allocation extends Model
     public function template(): BelongsTo
     {
         return $this->belongsTo(AllocationTemplate::class, 'template_id');
+    }
+
+    /**
+     * @return HasMany<Transaction, $this>
+     */
+    public function transactions(): HasMany
+    {
+        return $this->hasMany(Transaction::class);
     }
 }

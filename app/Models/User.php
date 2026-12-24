@@ -99,4 +99,20 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
     {
         return $this->hasMany(Allocation::class);
     }
+
+    /**
+     * @return HasMany<Transaction, $this>
+     */
+    public function transactions(): HasMany
+    {
+        return $this->hasMany(Transaction::class);
+    }
+
+    /**
+     * @return HasMany<BalanceCheck, $this>
+     */
+    public function balanceChecks(): HasMany
+    {
+        return $this->hasMany(BalanceCheck::class);
+    }
 }
