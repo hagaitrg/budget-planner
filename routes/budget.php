@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Http\Controllers\Budget\AllocationTemplateController;
 use App\Http\Controllers\Budget\CategoryController;
 use App\Http\Controllers\Budget\PeriodController;
+use App\Http\Controllers\Budget\TransactionController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware(['auth', 'verified'])->group(function (): void {
@@ -20,4 +21,9 @@ Route::middleware(['auth', 'verified'])->group(function (): void {
 
     Route::get('periods/create', [PeriodController::class, 'create'])->name('periods.create');
     Route::post('periods', [PeriodController::class, 'store'])->name('periods.store');
+
+    Route::get('transactions', [TransactionController::class, 'index'])->name('transactions.index');
+    Route::post('transactions', [TransactionController::class, 'store'])->name('transactions.store');
+    Route::patch('transactions/{transaction}', [TransactionController::class, 'update'])->name('transactions.update');
+    Route::delete('transactions/{transaction}', [TransactionController::class, 'destroy'])->name('transactions.destroy');
 });
