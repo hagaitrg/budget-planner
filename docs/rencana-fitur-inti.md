@@ -178,7 +178,7 @@ Setiap langkah dirancang kecil, utuh, punya test sendiri, dan cocok menjadi satu
 - [x] **14. Dashboard & Evaluasi Periode**: `DashboardController@show` dan `PeriodController@index/show` (sisa pos, total per kategori, top 5, total tidak diketahui, perbandingan periode lalu). *Verifikasi: feature test.*
 
 ### Fase 4 — Frontend Inertia v3 + Vue 3 + Tailwind v4 (Mobile-First 360px)
-- [ ] **15. Tema Pixeled & Pastel + komponen dasar budget**: terapkan token `docs/design-guide.md` di `resources/css/app.css` & `app.blade.php`, formatter `Rp1.500.000`, input nominal (`inputmode="numeric"`, touch target minimal 44px), `PixelProgressBar`, state loading/kosong/error, dan navigasi mobile.
+- [x] **15. Tema Pixeled & Pastel + komponen dasar budget**: terapkan token `docs/design-guide.md` di `resources/css/app.css` & `app.blade.php`, formatter `Rp1.500.000`, input nominal (`inputmode="numeric"`, touch target minimal 44px), `PixelProgressBar`, state loading/kosong/error, dan navigasi mobile.
 - [ ] **16. Halaman Template & Kategori**: daftar, form tambah/edit/deactivate, dan aksi pakai template default.
 - [ ] **17. Flow Gajian (`periods/Create.vue`)**: input gaji/tanggal/saldo awal, preview pembagian gaji, dan tampilan pesan kekurangan bila remainder negatif.
 - [ ] **18. Dashboard + Checklist + Quick-Add Pengeluaran**: tombol `+` cepat, metode bayar terakhir terpilih otomatis, peringatan jatah pos minus, dan checklist tabungan/tagihan.
