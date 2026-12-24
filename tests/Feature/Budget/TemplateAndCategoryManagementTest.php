@@ -31,7 +31,7 @@ test('user can seed the 8 default templates idempotently and view them', functio
         ->get(route('templates.index'))
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
-            ->component('templates/Index', shouldExist: false)
+            ->component('templates/Index')
             ->has('templates', 8)
             ->where('templates.0.name', 'Tabungan & Invest'),
         );

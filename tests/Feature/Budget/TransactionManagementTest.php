@@ -66,7 +66,7 @@ test('user can record expense by allocation or category, income, and adjustment'
         ->get(route('transactions.index'))
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
-            ->component('transactions/Index', shouldExist: false)
+            ->component('transactions/Index')
             ->has('transactions', 4)
             ->where('lastPaymentMethod', PaymentMethod::Transfer->value),
         );
@@ -111,7 +111,7 @@ test('rejects category whose template is not present in the active period snapsh
         ->get(route('transactions.index'))
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
-            ->component('transactions/Index', shouldExist: false)
+            ->component('transactions/Index')
             ->has('categories', 0),
         );
 });

@@ -66,7 +66,7 @@ test('unbalanced check optionally creates an unknown adjustment that reconciles 
         ->get(route('balance-checks.index'))
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
-            ->component('balance-checks/Index', shouldExist: false)
+            ->component('balance-checks/Index')
             ->where('expectedBalance', 2_900_000)
             ->has('checks', 2),
         );
@@ -90,7 +90,7 @@ test('rejects balance check when user has no active period and isolates balance 
         ->get(route('balance-checks.index'))
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
-            ->component('balance-checks/Index', shouldExist: false)
+            ->component('balance-checks/Index')
             ->where('activePeriod', null)
             ->where('expectedBalance', null)
             ->has('checks', 0),
