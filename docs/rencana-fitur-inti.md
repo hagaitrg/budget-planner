@@ -160,22 +160,22 @@ Setiap langkah dirancang kecil, utuh, punya test sendiri, dan cocok menjadi satu
 - [x] **2. User `timezone` & hardening Inertia props**: buat migration tambah kolom `timezone` di `users`, update `ProfileUpdateRequest` & `HandleInertiaRequests` (kirim field user minimal saja). *Verifikasi: `ProfileUpdateTest` lolos.*
 
 ### Fase 1 — Pure Domain Logic (`app/Support/Budget` + `app/Enums`)
-- [ ] **3. Enums & katalog default**: buat `AllocationType`, `TransactionType`, `PaymentMethod`, dan `DefaultTemplateCatalog`. *Verifikasi: unit test memastikan 8 pos default & tepat 1 `remainder`.*
-- [ ] **4. `SalarySplitCalculator`**: hitung `fixed`, `percent` (basis poin, floor via `intdiv`), `remainder`, serta validasi kasus gaji kurang. *Verifikasi: unit test kasus normal, pembulatan bawah, gaji pas (`remainder = 0`), gaji kurang (cek nominal kekurangan), tanpa `remainder`, dan `> 1 remainder`.*
-- [ ] **5. `BalanceReconciler` & `BudgetSummaryCalculator`**: rumus sisa pos, flag overbudget, `expected_balance`, selisih saldo, top 5 pengeluaran, total "Tidak diketahui", dan delta vs periode sebelumnya. *Verifikasi: unit test semua rumus & edge case.*
+- [x] **3. Enums & katalog default**: buat `AllocationType`, `TransactionType`, `PaymentMethod`, dan `DefaultTemplateCatalog`. *Verifikasi: unit test memastikan 8 pos default & tepat 1 `remainder`.*
+- [x] **4. `SalarySplitCalculator`**: hitung `fixed`, `percent` (basis poin, floor via `intdiv`), `remainder`, serta validasi kasus gaji kurang. *Verifikasi: unit test kasus normal, pembulatan bawah, gaji pas (`remainder = 0`), gaji kurang (cek nominal kekurangan), tanpa `remainder`, dan `> 1 remainder`.*
+- [x] **5. `BalanceReconciler` & `BudgetSummaryCalculator`**: rumus sisa pos, flag overbudget, `expected_balance`, selisih saldo, top 5 pengeluaran, total "Tidak diketahui", dan delta vs periode sebelumnya. *Verifikasi: unit test semua rumus & edge case.*
 
 ### Fase 2 — Skema Database, Models, Factories, & Policies
-- [ ] **6. `AllocationTemplate` & `Category`**: migration, model, factory, dan policy. *Verifikasi: feature test constraint DB, deactivate (bukan hapus), & isolasi user A vs B.*
-- [ ] **7. `Period` & `Allocation`**: migration, model, factory, dan policy. *Verifikasi: feature test partial unique 1 periode aktif, unique `(period_id, template_id)`, & composite FK lintas user ditolak.*
-- [ ] **8. `Transaction` & `BalanceCheck`**: migration, model, factory, dan policy. *Verifikasi: feature test constraint `amount`, partial unique `is_bill_payment`, & isolasi user A vs B.*
+- [x] **6. `AllocationTemplate` & `Category`**: migration, model, factory, dan policy. *Verifikasi: feature test constraint DB, deactivate (bukan hapus), & isolasi user A vs B.*
+- [x] **7. `Period` & `Allocation`**: migration, model, factory, dan policy. *Verifikasi: feature test partial unique 1 periode aktif, unique `(period_id, template_id)`, & composite FK lintas user ditolak.*
+- [x] **8. `Transaction` & `BalanceCheck`**: migration, model, factory, dan policy. *Verifikasi: feature test constraint `amount`, partial unique `is_bill_payment`, & isolasi user A vs B.*
 
 ### Fase 3 — Backend Fitur Inti (Actions, Requests, Controllers, Routes)
-- [ ] **9. Kelola Template & Kategori**: seed 8 pos default, CRUD, deactivate, serta penjagaan invarian tepat 1 `remainder` aktif. *Verifikasi: feature test & policy test.*
-- [ ] **10. Mulai Periode Gajian (`StartNewPeriod`)**: tutup periode lama, buat periode baru + snapshot `allocations` secara atomik, tolak saat gaji kurang, dan pastikan ubah template setelahnya tidak mengubah periode yang sudah ada. *Verifikasi: feature test.*
-- [ ] **11. Catat Transaksi (`RecordTransaction`)**: support `expense`/`income`/`adjustment`, prefill metode bayar terakhir, tetap tersimpan dengan peringatan jika jatah pos minus. *Verifikasi: feature test + IDOR test (user A tidak bisa memakai `allocation_id`/`category_id` milik user B).*
-- [ ] **12. Checklist Tagihan (`PayBillAllocation`)**: buat tepat 1 transaksi `is_bill_payment = true`, cegah pembayaran ganda. *Verifikasi: feature test termasuk simulasi double-submit.*
-- [ ] **13. Cek Saldo Mingguan (`RecordBalanceCheck`)**: simpan cek saldo, hitung selisih, dan opsi membuat `adjustment` "Tidak diketahui". *Verifikasi: feature test.*
-- [ ] **14. Dashboard & Evaluasi Periode**: `DashboardController@show` dan `PeriodController@index/show` (sisa pos, total per kategori, top 5, total tidak diketahui, perbandingan periode lalu). *Verifikasi: feature test.*
+- [x] **9. Kelola Template & Kategori**: seed 8 pos default, CRUD, deactivate, serta penjagaan invarian tepat 1 `remainder` aktif. *Verifikasi: feature test & policy test.*
+- [x] **10. Mulai Periode Gajian (`StartNewPeriod`)**: tutup periode lama, buat periode baru + snapshot `allocations` secara atomik, tolak saat gaji kurang, dan pastikan ubah template setelahnya tidak mengubah periode yang sudah ada. *Verifikasi: feature test.*
+- [x] **11. Catat Transaksi (`RecordTransaction`)**: support `expense`/`income`/`adjustment`, prefill metode bayar terakhir, tetap tersimpan dengan peringatan jika jatah pos minus. *Verifikasi: feature test + IDOR test (user A tidak bisa memakai `allocation_id`/`category_id` milik user B).*
+- [x] **12. Checklist Tagihan (`PayBillAllocation`)**: buat tepat 1 transaksi `is_bill_payment = true`, cegah pembayaran ganda. *Verifikasi: feature test termasuk simulasi double-submit.*
+- [x] **13. Cek Saldo Mingguan (`RecordBalanceCheck`)**: simpan cek saldo, hitung selisih, dan opsi membuat `adjustment` "Tidak diketahui". *Verifikasi: feature test.*
+- [x] **14. Dashboard & Evaluasi Periode**: `DashboardController@show` dan `PeriodController@index/show` (sisa pos, total per kategori, top 5, total tidak diketahui, perbandingan periode lalu). *Verifikasi: feature test.*
 
 ### Fase 4 — Frontend Inertia v3 + Vue 3 + Tailwind v4 (Mobile-First 360px)
 - [ ] **15. Tema Pixeled & Pastel + komponen dasar budget**: terapkan token `docs/design-guide.md` di `resources/css/app.css` & `app.blade.php`, formatter `Rp1.500.000`, input nominal (`inputmode="numeric"`, touch target minimal 44px), `PixelProgressBar`, state loading/kosong/error, dan navigasi mobile.
