@@ -165,7 +165,7 @@ Setiap langkah dirancang kecil, utuh, punya test sendiri, dan cocok menjadi satu
 - [x] **5. `BalanceReconciler` & `BudgetSummaryCalculator`**: rumus sisa pos, flag overbudget, `expected_balance`, selisih saldo, top 5 pengeluaran, total "Tidak diketahui", dan delta vs periode sebelumnya. *Verifikasi: unit test semua rumus & edge case.*
 
 ### Fase 2 — Skema Database, Models, Factories, & Policies
-- [ ] **6. `AllocationTemplate` & `Category`**: migration, model, factory, dan policy. *Verifikasi: feature test constraint DB, deactivate (bukan hapus), & isolasi user A vs B.*
+- [x] **6. `AllocationTemplate` & `Category`**: migration, model, factory, dan policy. *Verifikasi: feature test constraint DB, deactivate (bukan hapus), & isolasi user A vs B.*
 - [ ] **7. `Period` & `Allocation`**: migration, model, factory, dan policy. *Verifikasi: feature test partial unique 1 periode aktif, unique `(period_id, template_id)`, & composite FK lintas user ditolak.*
 - [ ] **8. `Transaction` & `BalanceCheck`**: migration, model, factory, dan policy. *Verifikasi: feature test constraint `amount`, partial unique `is_bill_payment`, & isolasi user A vs B.*
 
