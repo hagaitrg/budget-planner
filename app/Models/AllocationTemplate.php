@@ -29,6 +29,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property CarbonImmutable|null $updated_at
  * @property-read User $user
  * @property-read Collection<int, Category> $categories
+ * @property-read Collection<int, Allocation> $allocations
  */
 #[Fillable(['name', 'type', 'value', 'is_bill', 'is_active', 'sort_order'])]
 class AllocationTemplate extends Model
@@ -66,6 +67,14 @@ class AllocationTemplate extends Model
     public function categories(): HasMany
     {
         return $this->hasMany(Category::class, 'template_id');
+    }
+
+    /**
+     * @return HasMany<Allocation, $this>
+     */
+    public function allocations(): HasMany
+    {
+        return $this->hasMany(Allocation::class, 'template_id');
     }
 
     /**

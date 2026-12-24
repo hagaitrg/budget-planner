@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Carbon;
@@ -73,5 +74,29 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
     public function categories(): HasMany
     {
         return $this->hasMany(Category::class);
+    }
+
+    /**
+     * @return HasMany<Period, $this>
+     */
+    public function periods(): HasMany
+    {
+        return $this->hasMany(Period::class);
+    }
+
+    /**
+     * @return HasOne<Period, $this>
+     */
+    public function activePeriod(): HasOne
+    {
+        return $this->hasOne(Period::class)->whereNull('end_date');
+    }
+
+    /**
+     * @return HasMany<Allocation, $this>
+     */
+    public function allocations(): HasMany
+    {
+        return $this->hasMany(Allocation::class);
     }
 }
