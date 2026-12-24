@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\User;
+use Inertia\Testing\AssertableInertia as Assert;
 
 test('profile page is displayed', function () {
     $user = User::factory()->create();
@@ -123,4 +124,69 @@ test('correct password must be provided to delete account', function () {
         ->assertRedirect(route('profile.edit'));
 
     expect($user->fresh())->not->toBeNull();
+});
+
+test('new users default to Asia/Jakarta timezone', function () {
+    $user = User::create([
+        'name' => 'Default TZ',
+        'email' => 'default-tz@example.com',
+        'password' => 'password',
+    ]);
+
+    expect($user->timezone)->toBe('Asia/Jakarta');
+    expect($user->refresh()->timezone)->toBe('Asia/Jakarta');
+});
+
+test('profile timezone can be updated to a valid timezone', function () {
+    $user = User::factory()->create();
+
+    $response = $this
+        ->actingAs($user)
+        ->patch(route('profile.update'), [
+            'name' => $user->name,
+            'email' => $user->email,
+            'timezone' => 'Asia/Makassar',
+        ]);
+
+    $response
+        ->assertSessionHasNoErrors()
+        ->assertRedirect(route('profile.edit'));
+
+    expect($user->refresh()->timezone)->toBe('Asia/Makassar');
+});
+
+test('invalid timezone is rejected when updating profile', function () {
+    $user = User::factory()->create();
+
+    $response = $this
+        ->actingAs($user)
+        ->from(route('profile.edit'))
+        ->patch(route('profile.update'), [
+            'name' => $user->name,
+            'email' => $user->email,
+            'timezone' => 'Invalid/Timezone',
+        ]);
+
+    $response
+        ->assertSessionHasErrors('timezone')
+        ->assertRedirect(route('profile.edit'));
+
+    expect($user->refresh()->timezone)->toBe('Asia/Jakarta');
+});
+
+test('shared inertia auth user prop exposes only minimal fields', function () {
+    $user = User::factory()->withTwoFactor()->create();
+
+    $this->actingAs($user)
+        ->get(route('profile.edit'))
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->where('auth.user', [
+                'id' => $user->id,
+                'name' => $user->name,
+                'email' => $user->email,
+                'timezone' => $user->timezone,
+                'email_verified_at' => $user->email_verified_at?->toISOString(),
+            ]),
+        );
 });

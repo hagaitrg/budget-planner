@@ -157,7 +157,7 @@ Setiap langkah dirancang kecil, utuh, punya test sendiri, dan cocok menjadi satu
 
 ### Fase 0 — Fondasi Proyek
 - [x] **1. Setup platform & PostgreSQL**: set `config.platform.php = "8.3.0"` di `composer.json`, ubah konfigurasi database `.env.example`, `.env`, dan `phpunit.xml` ke PostgreSQL (`pgsql`) dengan database test terpisah (mis. `budget_planner_test`). *Verifikasi: `php artisan migrate:fresh` dan `php artisan test --compact` lolos di PostgreSQL.*
-- [ ] **2. User `timezone` & hardening Inertia props**: buat migration tambah kolom `timezone` di `users`, update `ProfileUpdateRequest` & `HandleInertiaRequests` (kirim field user minimal saja). *Verifikasi: `ProfileUpdateTest` lolos.*
+- [x] **2. User `timezone` & hardening Inertia props**: buat migration tambah kolom `timezone` di `users`, update `ProfileUpdateRequest` & `HandleInertiaRequests` (kirim field user minimal saja). *Verifikasi: `ProfileUpdateTest` lolos.*
 
 ### Fase 1 — Pure Domain Logic (`app/Support/Budget` + `app/Enums`)
 - [ ] **3. Enums & katalog default**: buat `AllocationType`, `TransactionType`, `PaymentMethod`, dan `DefaultTemplateCatalog`. *Verifikasi: unit test memastikan 8 pos default & tepat 1 `remainder`.*
