@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Http\Controllers\Budget\AllocationTemplateController;
+use App\Http\Controllers\Budget\BalanceCheckController;
 use App\Http\Controllers\Budget\BillPaymentController;
 use App\Http\Controllers\Budget\CategoryController;
 use App\Http\Controllers\Budget\PeriodController;
@@ -29,4 +30,7 @@ Route::middleware(['auth', 'verified'])->group(function (): void {
     Route::post('transactions', [TransactionController::class, 'store'])->name('transactions.store');
     Route::patch('transactions/{transaction}', [TransactionController::class, 'update'])->name('transactions.update');
     Route::delete('transactions/{transaction}', [TransactionController::class, 'destroy'])->name('transactions.destroy');
+
+    Route::get('balance-checks', [BalanceCheckController::class, 'index'])->name('balance-checks.index');
+    Route::post('balance-checks', [BalanceCheckController::class, 'store'])->name('balance-checks.store');
 });
