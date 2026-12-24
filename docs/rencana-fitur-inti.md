@@ -243,3 +243,37 @@ Keputusan yang sudah final dan yang masih perlu dikonfirmasi sebelum implementas
 - [x] **Pos "Tabungan & Invest"**: setuju dijadikan `is_bill = true` pada template default agar muncul di checklist tabungan & tagihan serta cocok dengan rumus saldo harian?
 - [x] **Nominal saat menandai tagihan "Dibayar"**: apakah default-nya `planned_amount` dan boleh disesuaikan nominal aktualnya saat konfirmasi?
 - [x] **`payment_method` pada transaksi `adjustment`**: setuju dibuat `nullable` khusus tipe `adjustment` (dan wajib untuk `expense`/`income`)?
+
+---
+
+## 7. Roadmap Pengembangan — Notifikasi Email (Pasca-MVP)
+
+Pengembangan lanjutan untuk mengirim pengingat berkala dan peringatan penting lewat email tanpa membuat inbox menjadi spam (bukan notifikasi untuk setiap transaksi).
+
+### Prinsip Privasi & Arsitektur Notifikasi
+
+1. **Preferensi opt-in/toggle per user**: User dapat menyalakan/mematikan setiap jenis notifikasi email, memilih hari pengingat cek saldo mingguan, dan mengatur toggle privasi **"Sertakan nominal rupiah di email"** (default **nonaktif** — email hanya menampilkan status atau persentase).
+2. **Anti-dobel (*Idempotency*)**: Setiap pengiriman dicatat di tabel PostgreSQL `notification_deliveries` dengan unique constraint `(user_id, period_id, notification_type, dedupe_key)` agar retry queue atau eksekusi ulang scheduler tidak pernah mengirim email kembar.
+3. **Queue & Zona Waktu**: Gunakan Laravel 13 `Notification` + `ShouldQueue` (tabel `jobs` PostgreSQL) dan penjadwalan di `routes/console.php` yang berjalan per jam dengan mengecek jam lokal masing-masing `users.timezone` (default `Asia/Jakarta`).
+4. **Privasi Log**: Tetap dilarang menulis nominal rupiah, gaji, saldo, atau catatan transaksi ke log aplikasi maupun pesan error queue.
+5. **Provider Production**: Gunakan layanan SMTP/API transaksional seperti Resend atau Postmark saat deployment production.
+
+### Checklist Pengembangan (Fondasi + Prioritas 1–5)
+
+- [ ] **Fondasi — Preferensi, Idempotency Log, & Halaman Settings Notifikasi**: buat migration `user_notification_preferences` & `notification_deliveries` (PostgreSQL, unique constraint anti-dobel, composite FK `(user_id, period_id)` bila `period_id` terisi), Model, Policy, Form Request, serta halaman Settings **Notifikasi** (toggle tiap jenis email, hari pengingat mingguan, dan toggle privasi nominal). *Verifikasi: feature test isolasi user A vs B, simpan preferensi, & penolakan duplicate delivery key di PostgreSQL.*
+- [ ] **Prioritas 1 — Pengingat Cek Saldo Mingguan**: buat `Notification` + scheduled command yang mengirim email mingguan sesuai hari & `users.timezone` user, **hanya jika** user memiliki periode aktif dan belum melakukan cek saldo dalam `>= 7` hari terakhir. Isi email memuat jarak hari sejak cek saldo terakhir dan tombol langsung ke `/balance-checks`. *Verifikasi: feature test dengan `Notification::fake()` untuk kondisi belum cek >= 7 hari, sudah cek < 7 hari, preferensi nonaktif, zona waktu berbeda, dan anti-dobel.*
+- [ ] **Prioritas 2 — Pengingat Tagihan & Tabungan Belum Lunas**: kirim email pada `H+3` atau `H+5` sejak `start_date` periode aktif (atau `H-2` jika nanti ditambahkan kolom opsional `due_day` pada `allocation_templates`), **hanya jika** masih terdapat pos `is_bill = true` berstatus `Belum bayar`. Isi email menampilkan daftar nama pos yang belum lunas dan tombol ke `/dashboard`. *Verifikasi: feature test dengan `Notification::fake()` untuk kondisi sebagian belum lunas, seluruhnya sudah lunas (tidak kirim), dan anti-dobel per periode.*
+- [ ] **Prioritas 3 — Peringatan Pos Hampir Habis / Minus**: kirim via queue setelah `RecordTransaction` ketika pemakaian suatu pos menembus ambang **80%** (peringatan) atau **>100% / Minus** (overbudget). Maksimal **1 kali per ambang per pos per periode** (`dedupe_key` memuat `allocation_id` + level ambang), menghormati toggle privasi nominal. *Verifikasi: feature test crossing 80%, crossing >100%, transaksi lanjutan di ambang sama tidak mengirim ulang, dan toggle tanpa nominal.*
+- [ ] **Prioritas 4 — Ringkasan Evaluasi Akhir Periode**: kirim email otomatis saat periode lama ditutup ketika `StartNewPeriod` dijalankan. Isi email merangkum persentase jatah terpakai, status checklist tagihan (mis. `5/5 lunas`), 3 kategori terbesar, dan perbandingan terhadap periode sebelumnya (nominal disertakan hanya bila opt-in aktif). *Verifikasi: feature test integrasi `StartNewPeriod` dengan `Notification::fake()`, periode pertama tanpa pembanding, dan toggle privasi nominal.*
+- [ ] **Prioritas 5 — Pengingat Mulai Periode Gajian Baru *(Opsional)***: tambahkan kolom opsional `payday_day` pada `user_notification_preferences` (atau gunakan fallback bila periode aktif sudah berjalan `> 30` hari) untuk mengingatkan user memulai periode baru agar transaksi bulan baru tidak tercatat di periode lama. *Verifikasi: feature test dengan `Notification::fake()` untuk `payday_day` aktif, fallback >30 hari, periode baru sudah dibuat (tidak kirim), dan anti-dobel per siklus.*
+
+### Pemetaan Branch (GitHub Flow)
+
+| Urutan | Nama Branch | Cakupan |
+|---|---|---|
+| 1 | `feat/email-notifications-foundation` | Preferensi, `notification_deliveries`, Policy, & Settings Notifikasi |
+| 2 | `feat/notify-weekly-balance-check` | Prioritas 1 — Pengingat Cek Saldo Mingguan |
+| 3 | `feat/notify-unpaid-bills` | Prioritas 2 — Pengingat Tagihan & Tabungan Belum Lunas |
+| 4 | `feat/notify-budget-threshold` | Prioritas 3 — Peringatan Pos Hampir Habis / Minus |
+| 5 | `feat/notify-period-summary` | Prioritas 4 — Ringkasan Evaluasi Akhir Periode |
+| 6 | `feat/notify-payday-reminder` | Prioritas 5 — Pengingat Mulai Periode Gajian Baru *(Opsional)* |
