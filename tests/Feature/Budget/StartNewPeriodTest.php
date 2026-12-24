@@ -18,7 +18,7 @@ test('user can view payday creation page and start a period from default templat
         ->get(route('periods.create'))
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
-            ->component('periods/Create', shouldExist: false)
+            ->component('periods/Create')
             ->has('templates', 8)
             ->where('defaultStartDate', '2026-12-25')
             ->where('activePeriod', null),
