@@ -191,4 +191,4 @@ npm run build
 
 ## Lisensi
 
-Proyek ini menggunakan lisensi **MIT** (mengikuti basis starter kit Laravel).
+Proyek ini menggunakan lisensi **MIT** — lihat file [LICENSE](LICENSE) untuk detail lengkap.
