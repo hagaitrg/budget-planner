@@ -182,7 +182,7 @@ Setiap langkah dirancang kecil, utuh, punya test sendiri, dan cocok menjadi satu
 - [x] **16. Halaman Template & Kategori**: daftar, form tambah/edit/deactivate, dan aksi pakai template default.
 - [x] **17. Flow Gajian (`periods/Create.vue`)**: input gaji/tanggal/saldo awal, preview pembagian gaji, dan tampilan pesan kekurangan bila remainder negatif.
 - [x] **18. Dashboard + Checklist + Quick-Add Pengeluaran**: tombol `+` cepat, metode bayar terakhir terpilih otomatis, peringatan jatah pos minus, dan checklist tabungan/tagihan.
-- [ ] **19. Halaman Transaksi, Cek Saldo Mingguan, & Evaluasi/Riwayat Periode**: daftar/filter transaksi, form cek saldo & adjustment, serta ringkasan dan perbandingan periode.
+- [x] **19. Halaman Transaksi, Cek Saldo Mingguan, & Evaluasi/Riwayat Periode**: daftar/filter transaksi, form cek saldo & adjustment, serta ringkasan dan perbandingan periode.
 
 ### Fase 5 — Command Utilitas & Final Verification
 - [ ] **20. Command utilitas & verifikasi akhir**: buat `budget:seed-defaults` (+ opsional `budget:check-integrity`), audit keamanan log dan Inertia props, lalu pastikan `composer ci:check` dan `npm run build` lolos 100%.

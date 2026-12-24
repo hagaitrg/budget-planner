@@ -130,7 +130,7 @@ test('user can view own period history and evaluation while blocked from viewing
         ->get(route('periods.index'))
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
-            ->component('periods/Index', shouldExist: false)
+            ->component('periods/Index')
             ->has('periods', 1)
             ->where('periods.0.id', $ownerPeriod->id)
             ->where('periods.0.total_expense', 250_000),
@@ -140,7 +140,7 @@ test('user can view own period history and evaluation while blocked from viewing
         ->get(route('periods.show', $ownerPeriod))
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
-            ->component('periods/Show', shouldExist: false)
+            ->component('periods/Show')
             ->where('period.id', $ownerPeriod->id)
             ->where('summary.totals.total_expense', 250_000)
             ->where('expectedBalance', 4_750_000),
