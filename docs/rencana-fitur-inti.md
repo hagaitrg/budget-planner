@@ -170,7 +170,7 @@ Setiap langkah dirancang kecil, utuh, punya test sendiri, dan cocok menjadi satu
 - [x] **8. `Transaction` & `BalanceCheck`**: migration, model, factory, dan policy. *Verifikasi: feature test constraint `amount`, partial unique `is_bill_payment`, & isolasi user A vs B.*
 
 ### Fase 3 — Backend Fitur Inti (Actions, Requests, Controllers, Routes)
-- [ ] **9. Kelola Template & Kategori**: seed 8 pos default, CRUD, deactivate, serta penjagaan invarian tepat 1 `remainder` aktif. *Verifikasi: feature test & policy test.*
+- [x] **9. Kelola Template & Kategori**: seed 8 pos default, CRUD, deactivate, serta penjagaan invarian tepat 1 `remainder` aktif. *Verifikasi: feature test & policy test.*
 - [ ] **10. Mulai Periode Gajian (`StartNewPeriod`)**: tutup periode lama, buat periode baru + snapshot `allocations` secara atomik, tolak saat gaji kurang, dan pastikan ubah template setelahnya tidak mengubah periode yang sudah ada. *Verifikasi: feature test.*
 - [ ] **11. Catat Transaksi (`RecordTransaction`)**: support `expense`/`income`/`adjustment`, prefill metode bayar terakhir, tetap tersimpan dengan peringatan jika jatah pos minus. *Verifikasi: feature test + IDOR test (user A tidak bisa memakai `allocation_id`/`category_id` milik user B).*
 - [ ] **12. Checklist Tagihan (`PayBillAllocation`)**: buat tepat 1 transaksi `is_bill_payment = true`, cegah pembayaran ganda. *Verifikasi: feature test termasuk simulasi double-submit.*

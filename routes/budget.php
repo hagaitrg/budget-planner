@@ -1,0 +1,19 @@
+<?php
+
+declare(strict_types=1);
+
+use App\Http\Controllers\Budget\AllocationTemplateController;
+use App\Http\Controllers\Budget\CategoryController;
+use Illuminate\Support\Facades\Route;
+
+Route::middleware(['auth', 'verified'])->group(function (): void {
+    Route::get('templates', [AllocationTemplateController::class, 'index'])->name('templates.index');
+    Route::post('templates/seed-defaults', [AllocationTemplateController::class, 'seedDefaults'])->name('templates.seed-defaults');
+    Route::post('templates', [AllocationTemplateController::class, 'store'])->name('templates.store');
+    Route::patch('templates/{template}', [AllocationTemplateController::class, 'update'])->name('templates.update');
+    Route::patch('templates/{template}/deactivate', [AllocationTemplateController::class, 'deactivate'])->name('templates.deactivate');
+
+    Route::post('categories', [CategoryController::class, 'store'])->name('categories.store');
+    Route::patch('categories/{category}', [CategoryController::class, 'update'])->name('categories.update');
+    Route::patch('categories/{category}/deactivate', [CategoryController::class, 'deactivate'])->name('categories.deactivate');
+});
