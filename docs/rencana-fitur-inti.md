@@ -185,7 +185,7 @@ Setiap langkah dirancang kecil, utuh, punya test sendiri, dan cocok menjadi satu
 - [x] **19. Halaman Transaksi, Cek Saldo Mingguan, & Evaluasi/Riwayat Periode**: daftar/filter transaksi, form cek saldo & adjustment, serta ringkasan dan perbandingan periode.
 
 ### Fase 5 — Command Utilitas & Final Verification
-- [ ] **20. Command utilitas & verifikasi akhir**: buat `budget:seed-defaults` (+ opsional `budget:check-integrity`), audit keamanan log dan Inertia props, lalu pastikan `composer ci:check` dan `npm run build` lolos 100%.
+- [x] **20. Command utilitas & verifikasi akhir**: buat `budget:seed-defaults` (+ opsional `budget:check-integrity`), audit keamanan log dan Inertia props, lalu pastikan `composer ci:check` dan `npm run build` lolos 100%.
 
 ---
 
@@ -240,6 +240,6 @@ Setiap langkah dirancang kecil, utuh, punya test sendiri, dan cocok menjadi satu
 Keputusan yang sudah final dan yang masih perlu dikonfirmasi sebelum implementasi Fase 1 / Fase 2:
 
 - [x] **Database lokal, testing, & production**: **PostgreSQL** (`pgsql`), dengan database testing terpisah di `phpunit.xml` agar seluruh constraint DB teruji langsung.
-- [ ] **Pos "Tabungan & Invest"**: setuju dijadikan `is_bill = true` pada template default agar muncul di checklist tabungan & tagihan serta cocok dengan rumus saldo harian?
-- [ ] **Nominal saat menandai tagihan "Dibayar"**: apakah default-nya `planned_amount` dan boleh disesuaikan nominal aktualnya saat konfirmasi?
-- [ ] **`payment_method` pada transaksi `adjustment`**: setuju dibuat `nullable` khusus tipe `adjustment` (dan wajib untuk `expense`/`income`)?
+- [x] **Pos "Tabungan & Invest"**: setuju dijadikan `is_bill = true` pada template default agar muncul di checklist tabungan & tagihan serta cocok dengan rumus saldo harian?
+- [x] **Nominal saat menandai tagihan "Dibayar"**: apakah default-nya `planned_amount` dan boleh disesuaikan nominal aktualnya saat konfirmasi?
+- [x] **`payment_method` pada transaksi `adjustment`**: setuju dibuat `nullable` khusus tipe `adjustment` (dan wajib untuk `expense`/`income`)?
