@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Http\Controllers\Budget\AllocationTemplateController;
+use App\Http\Controllers\Budget\BillPaymentController;
 use App\Http\Controllers\Budget\CategoryController;
 use App\Http\Controllers\Budget\PeriodController;
 use App\Http\Controllers\Budget\TransactionController;
@@ -21,6 +22,8 @@ Route::middleware(['auth', 'verified'])->group(function (): void {
 
     Route::get('periods/create', [PeriodController::class, 'create'])->name('periods.create');
     Route::post('periods', [PeriodController::class, 'store'])->name('periods.store');
+
+    Route::post('allocations/{allocation}/pay', [BillPaymentController::class, 'store'])->name('allocations.pay');
 
     Route::get('transactions', [TransactionController::class, 'index'])->name('transactions.index');
     Route::post('transactions', [TransactionController::class, 'store'])->name('transactions.store');
